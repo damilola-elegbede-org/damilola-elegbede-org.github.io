@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sabor Con Flow | Damilola Elegbede</title>
+<meta name="description" content="A Boulder salsa studio&#x27;s site rebuilt from Django to Next.js, with moderated testimonials, rate-limited forms and CI on every change.">
+<link rel="canonical" href="https://damilola.tech/github/scf.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sabor Con Flow | Damilola Elegbede">
+<meta property="og:description" content="A Boulder salsa studio&#x27;s site rebuilt from Django to Next.js, with moderated testimonials, rate-limited forms and CI on every change.">
+<meta property="og:url" content="https://damilola.tech/github/scf.html">
+<meta property="og:image" content="https://damilola.tech/github/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/github/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/github/assets/casebook.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/github/">Damilola Elegbede</a><nav class="nav" aria-label="Site"><a href="/github/" aria-current="page">Case studies</a><a href="/github/how-i-lead.html">How I lead</a><a href="https://damilola.tech">damilola.tech</a><a href="https://www.linkedin.com/in/damilola-elegbede/">LinkedIn</a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><p class="eyebrow">Case 04 · Small business</p><h1>Sabor Con Flow: a studio site, rebuilt and hardened</h1><p class="dek">I rebuilt a Boulder salsa studio's website from a legacy Django app into a Next.js site on Vercel, with a strict content policy, rate-limited public forms and moderated testimonials.</p><ul class="stats"><li><b>60</b><span>merged PRs, Sep 2025 – Dec 2026</span></li><li><b>5</b><span>form submissions per minute per IP</span></li><li><b>0</b><span>servers for the owner to maintain</span></li></ul></div></section><section class="article"><div class="wrap"><h2 id="problem">Problem</h2>
+<p>Sabor Con Flow is a small dance studio that teaches Cuban salsa and casino classes. The owner needs a site that explains classes and pricing, takes private-lesson bookings, collects student testimonials, and answers contact requests, without anyone running a server. The previous site was a Django app on a self-managed host, which was more to maintain than a studio should carry. The site also takes input from the public (forms, testimonials), so it needed basic abuse protection and a way for the owner to approve what appears on the page.</p>
+<h2 id="architecture">Architecture</h2>
+<p>The site is one Next.js (App Router) application on Vercel. Most pages are static content rendered from typed data files (classes, pricing, FAQ, gallery, SEO). Three things need a server: the contact form, testimonial submission, and class booking requests. Those go through server routes and actions backed by a managed Postgres database and a transactional email service. Private-lesson scheduling is delegated to a third-party embedded scheduler. The hero video is served from object storage, not the app.</p>
+<p>Trust boundaries: everything from a browser is untrusted. Public form endpoints validate input, drop honeypot hits, and are rate limited per IP. The moderation area sits behind an edge auth check, and each server action re-checks credentials, so the actions are not reachable just because the route guard was skipped. A strict Content Security Policy limits which external origins can load scripts, frames, images and media.</p>
+<figure><a href="/github/assets/diagrams/scf.light.svg" title="Open full size"><picture><source media="(prefers-color-scheme: dark)" srcset="/github/assets/diagrams/scf.dark.svg"><img src="/github/assets/diagrams/scf.light.svg" alt="A legacy Django site rebuilt as Next.js on Vercel, with moderated testimonials, rate-limited forms and CI on every change." loading="lazy"></picture></a><figcaption>The rebuild and the three things that needed a server.</figcaption></figure>
+<h2 id="key-design-decisions">Key design decisions</h2>
+<ol>
+<li><strong>Rewrite instead of patching the Django site.</strong> The 2.0.0 changelog records a full rebuild in Next.js, TypeScript strict mode and Tailwind 4, hosted on Vercel. Tradeoff: a rewrite costs more up front and drops the old stack&#39;s features, but it removes server upkeep for a business with no engineer on staff.</li>
+<li><strong>Rate limiting in the existing Postgres, not a new service.</strong> Each submission is inserted first, then counted over a one-minute window (limit 5 per IP), so concurrent requests cannot all read a low count and slip through. Old rows are cleaned up opportunistically. Tradeoff: it adds a write to every submission and is coarser than a dedicated edge limiter, but it adds no new vendor or cost. The code skips limiting when no database is configured, which is convenient locally and a risk if production is ever misconfigured.</li>
+<li><strong>Defense in depth on the moderation area.</strong> The route is guarded at the edge, and every server action checks authorization again. Tradeoff: a second check on each action costs a little latency, but a missed edge rule can never expose a write path on its own.</li>
+<li><strong>A strict content security policy, maintained by regression.</strong> The policy blocks framing, restricts where forms can post, and allows only the scheduling widget and media storage. Tradeoff: every new third-party embed needs a deliberate policy change, which slowed a couple of releases and was worth it.</li>
+<li><strong>Keep private links out of page source.</strong> The community invite link is served through a server redirect, so it is not in the HTML or shipped JS. Tradeoff: one extra hop, and anyone who follows the redirect still learns the link, so this reduces scraping and does not make the link secret.</li>
+</ol>
+<h2 id="stack">Stack</h2>
+<p>Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4. Managed Postgres for testimonials, bookings and rate-limit state. A transactional email API for the contact form. An embedded third-party scheduler for private lessons. Vercel hosting, Analytics and Speed Insights, with object storage for video. Vitest, Testing Library and MSW for tests. GitHub Actions for CI, plus CodeQL and Dependabot workflows.</p>
+<h2 id="outcomes">Outcomes</h2>
+<ul>
+<li>Live at <a href="https://www.saborconflowdance.com">https://www.saborconflowdance.com</a> (returned HTTP 200 when checked).</li>
+<li>60 merged pull requests between September 2025 and December 2026, and the git history runs from July 2025.</li>
+<li>10 test files with 45 passing tests (October 2026 count), covering the CSP, the rate limiter, the redirect route, pricing, the contact and booking forms, and key pages.</li>
+<li>CI on every push and pull request runs lint, production build, type check and tests as separate jobs, with read-only token permissions. CodeQL and Dependabot runs were green on main at last check.</li>
+<li>Security headers shipped site-wide: CSP, HSTS, no-sniff, frame denial, referrer and permissions policies.</li>
+</ul>
+<p>Not measured: no Lighthouse or performance numbers are recorded in the repo, and I am not claiming any. There is no traffic, conversion or revenue data here. Test coverage percentage is not recorded. Payments are not live: bookings are stored as pending requests and checkout is not wired up. This is a single-studio site with a small amount of traffic, not a high-scale system.</p>
+<h2 id="how-i-lead">What this shows about how I lead</h2><ul><li><strong>Optimise for the operator.</strong> I chose a rewrite over patching because the studio has no engineer on staff: no server to keep alive was the requirement.</li></ul></div></section><div class="wrap next"><a href="/github/damilola-tech.html">← damilola.tech</a><a href="/github/how-i-lead.html">Next: How I lead →</a></div>
+</main>
+<footer class="wrap foot"><p>Most of this source is private. I walk through the code on request; reach me on <a href="https://www.linkedin.com/in/damilola-elegbede/">LinkedIn</a>. Numbers counted on 2026-12-02 unless a line says otherwise.</p></footer>
+</body>
+</html>
