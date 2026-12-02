@@ -26,13 +26,13 @@
 <p class="callout"><strong>Scope:</strong> this is a personal system. It is not deployed at any employer or client.</p>
 
 <h2 id="arc">The arc</h2>
-<figure><a href="/github/assets/diagrams/evolution.light.svg" title="Open full size"><picture><source media="(prefers-color-scheme: dark)" srcset="/github/assets/diagrams/evolution.dark.svg"><img src="/github/assets/diagrams/evolution.light.svg" alt="Seven phases from one agent to a 19-agent fleet and back down to plain Claude on 11 scheduled tasks." loading="lazy"></picture></a><figcaption>Every step simplified the system as the platform caught up.</figcaption></figure>
+<figure><a href="/github/assets/diagrams/evolution.light.svg" title="Open full size"><picture><source media="(prefers-color-scheme: dark)" srcset="/github/assets/diagrams/evolution.dark.svg"><img src="/github/assets/diagrams/evolution.light.svg" alt="Seven phases from one agent to a 19-agent fleet and back down to plain Claude on 11 scheduled tasks." loading="lazy"></picture></a><figcaption>After the peak, every step simplified the system as the platform caught up.</figcaption></figure>
 <div class="tw"><table>
 <thead><tr><th>Phase</th><th>When</th><th>Agents</th><th>What changed</th></tr></thead>
 <tbody>
 <tr><td>claude-assistant</td><td class="num">Feb 2026</td><td class="num">1</td><td>One chief-of-staff agent delegating across several model CLIs.</td></tr>
-<tr><td>OpenClaw, run by my Cortex CLI</td><td class="num">Feb–Apr</td><td class="num">19</td><td>A fleet of specialists behind three gateway agents, with a dashboard and a watchdog.</td></tr>
-<tr><td>BareClaude on Claude Code</td><td class="num">Apr–Jun</td><td class="num">19</td><td>The same fleet rebuilt as headless Claude Code sessions: a queue, a worker pool, per-agent identities and a registry.</td></tr>
+<tr><td>OpenClaw, run by my Cortex CLI</td><td class="num">Feb 2026</td><td class="num">2 leads</td><td>Two lead agents, each running its own subagents, with a dashboard and a watchdog.</td></tr>
+<tr><td>Specialist fleet, later rebuilt as BareClaude on Claude Code</td><td class="num">Feb–Jun</td><td class="num">14 → 17 → 19</td><td>Specialists split out one by one. The fleet was rebuilt as headless Claude Code sessions: a queue, a worker pool, per-agent identities and a registry.</td></tr>
 <tr><td>Consolidated</td><td class="num">Jun 16</td><td class="num">3</td><td>Sixteen specialists folded into the remaining agents in one change.</td></tr>
 <tr><td>Two agents</td><td class="num">Sep 20</td><td class="num">2</td><td>The personal-assistant agent retired; operations and engineering remained.</td></tr>
 <tr><td>One agent</td><td class="num">Oct 1</td><td class="num">1</td><td>Engineering ownership moved back to me; one operations agent remained.</td></tr>

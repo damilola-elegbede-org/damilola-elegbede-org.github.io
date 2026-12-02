@@ -169,8 +169,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "OpenClaw + Cortex\n19 agents \u00b7 Feb\u2013Apr",
-   "originalText": "OpenClaw + Cortex\n19 agents \u00b7 Feb\u2013Apr",
+   "text": "OpenClaw + Cortex\n2 leads + subagents",
+   "originalText": "OpenClaw + Cortex\n2 leads + subagents",
    "fontSize": 18,
    "fontFamily": 5,
    "textAlign": "center",
@@ -182,9 +182,9 @@
   {
    "id": "c",
    "type": "rectangle",
-   "x": 617,
+   "x": 632,
    "y": 130.0,
-   "width": 282,
+   "width": 252,
    "height": 84,
    "angle": 0,
    "strokeColor": "#9a6700",
@@ -216,9 +216,9 @@
   {
    "id": "c_t",
    "type": "text",
-   "x": 629,
+   "x": 644,
    "y": 150,
-   "width": 258,
+   "width": 228,
    "height": 45,
    "angle": 0,
    "strokeColor": "#1f2328",
@@ -239,8 +239,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "BareClaude on Claude Code\n19 agents \u00b7 Apr\u2013Jun",
-   "originalText": "BareClaude on Claude Code\n19 agents \u00b7 Apr\u2013Jun",
+   "text": "Fleet grows\n14 \u2192 17 \u2192 19 \u00b7 Feb\u2013Jun",
+   "originalText": "Fleet grows\n14 \u2192 17 \u2192 19 \u00b7 Feb\u2013Jun",
    "fontSize": 18,
    "fontFamily": 5,
    "textAlign": "center",
@@ -579,7 +579,7 @@
    "type": "arrow",
    "x": 585,
    "y": 172,
-   "width": 32,
+   "width": 47,
    "height": 0,
    "angle": 0,
    "strokeColor": "#0969da",
@@ -608,7 +608,7 @@
      0
     ],
     [
-     32,
+     47,
      0
     ]
    ],
@@ -622,9 +622,9 @@
   {
    "id": "e2",
    "type": "arrow",
-   "x": 899,
+   "x": 884,
    "y": 172,
-   "width": 33,
+   "width": 48,
    "height": 0,
    "angle": 0,
    "strokeColor": "#0969da",
@@ -653,7 +653,7 @@
      0
     ],
     [
-     33,
+     48,
      0
     ]
    ],
@@ -805,7 +805,7 @@
    "x": 80,
    "y": 310,
    "width": 176,
-   "height": 112,
+   "height": 131,
    "angle": 0,
    "strokeColor": "#59636e",
    "backgroundColor": "transparent",
@@ -825,8 +825,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "Each step simplified\nthe system as the\nplatform caught up.\n\n1,763 PRs merged\nin the fleet repo.",
-   "originalText": "Each step simplified\nthe system as the\nplatform caught up.\n\n1,763 PRs merged\nin the fleet repo.",
+   "text": "After the peak, each\nstep simplified the\nsystem as the\nplatform caught up.\n\n1,763 PRs merged\nin the fleet repo.",
+   "originalText": "After the peak, each\nstep simplified the\nsystem as the\nplatform caught up.\n\n1,763 PRs merged\nin the fleet repo.",
    "fontSize": 15,
    "fontFamily": 5,
    "textAlign": "left",

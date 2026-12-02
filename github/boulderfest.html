@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/github/">Damilola Elegbede</a><nav class="nav" aria-label="Site"><a href="/github/" aria-current="page">Case studies</a><a href="/github/how-i-lead.html">How I lead</a><a href="https://damilola.tech">damilola.tech</a><a href="https://www.linkedin.com/in/damilola-elegbede/">LinkedIn</a></nav></div></header>
 <main id="main">
-<section class="hero"><div class="wrap"><p class="eyebrow">Case 02 · Event platform</p><h1>A Lo Cubano Boulder Fest: ticketing to the door</h1><p class="dek">A full-stack ticketing, check-in and admin platform I built and run for a Cuban salsa festival in Boulder. It sells real tickets, so the purchase path is production at all times.</p><ul class="stats"><li><b>569</b><span>merged PRs, Jul 2025 – Dec 2026</span></li><li><b>2</b><span>payment rails, one order each</span></li><li><b>401 ms</b><span>60 concurrent door scans, 0 double admits</span></li><li><b>~90</b><span>serverless API functions</span></li></ul></div></section><section class="article"><div class="wrap"><h2 id="problem">Problem</h2>
+<section class="hero"><div class="wrap"><p class="eyebrow">Case 02 · Event platform</p><h1>A Lo Cubano Boulder Fest: ticketing to the door</h1><p class="dek">A full-stack ticketing, check-in and admin platform I built and run for a Cuban salsa festival in Boulder. It sells real tickets, so the purchase path is production at all times.</p><ul class="stats"><li><b>569</b><span>merged PRs, Jul 2025 – Dec 2026</span></li><li><b>2</b><span>payment rails, one order each</span></li><li><b>401 ms</b><span>60 concurrent door scans, 0 double admits</span></li><li><b>100+</b><span>serverless API functions</span></li></ul></div></section><section class="article"><div class="wrap"><h2 id="problem">Problem</h2>
 <p>A volunteer-run festival needs to sell tickets, take donations, email attendees, and scan people in at the door, without a platform team and without losing money or overselling a capped event. Traffic is spiky: quiet most of the year, then heavy around on-sale and festival day. The previous setup was a static site plus manual work.</p>
 <p>What had to be true:</p>
 <ul>
@@ -34,8 +34,8 @@
 <p><strong>Components</strong></p>
 <ul>
 <li>Static front end (vanilla JS, with a small React/Vite layer for some pages) served from Vercel&#39;s CDN.</li>
-<li>About 90 serverless API functions on Vercel: checkout, payments, tickets, wallet passes, QR validation, admin, scheduled jobs.</li>
-<li>libSQL on Turso as the system of record, with 86 versioned SQL migrations applied at deploy time.</li>
+<li>More than 100 serverless API functions on Vercel: checkout, payments, tickets, wallet passes, QR validation, admin, scheduled jobs.</li>
+<li>libSQL on Turso as the system of record, with 94 versioned SQL migrations applied at deploy time.</li>
 <li>Stripe and PayPal for payments. Brevo for email. Apple Wallet and Google Wallet for passes. Sentry for errors.</li>
 <li>Scheduled jobs for reservation cleanup, email retry, delivery monitoring, event status, and audit retention.</li>
 </ul>
@@ -79,8 +79,8 @@ Scanner calls the validate endpoint. A compare-and-swap update marks the scan, s
 <ul>
 <li>Shipped and running a live public site that sells tickets for real events (spring 2026 festival plus smaller weekender events).</li>
 <li>569 merged pull requests between July 2025 and December 2026, with a single-digit-day cadence of small, reviewed changes.</li>
-<li>About 8,000 automated test cases across ~455 test files (unit, integration, E2E); counted statically, see evidence.</li>
-<li>Pre-festival load test: 60 concurrent QR scans completed in 401 ms with zero 5xx errors and no double-admits (compare-and-swap).</li>
+<li>519 test files (unit, integration, end to end) on main in December 2026; the October 2026 count found about 8,000 test cases.</li>
+<li>Pre-festival load test (May 2026): 60 concurrent QR scans completed in 401 ms with zero 5xx errors and no double-admits (compare-and-swap).</li>
 <li>Written go/no-go checklist, go-live runbook, incident-response and event-day monitoring runbooks before the 2026 festival.</li>
 <li>Three-tier database recovery: point-in-time restore (24h), daily compressed dumps (30 days), monthly branches (12 months). Documented targets: recovery in under 5 minutes for same-day mistakes, under 24 hours of data loss in the worst tier.</li>
 <li>Recent hardening work: removed an unauthenticated ticket-edit route, moved a ticket-view credential out of the URL, removed a preview-environment MFA bypass, stopped logging attendee data. Each was found by audit, fixed with a regression test.</li>

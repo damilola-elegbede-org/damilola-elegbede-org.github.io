@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="472" viewBox="0 0 1152 472">
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="491" viewBox="0 0 1152 491">
 <defs><style>
 @font-face {
   font-family: 'Virgil';
@@ -23,14 +23,14 @@
 <path d="M362.37 129.24 C408.95 129.02,454.27 129.79,584.58 129.62 M362.61 129.62 C452.24 127.96,540.31 128.32,584.30 129.74 M585.00 130.84 C585.46 158.77,582.88 189.28,583.68 214.05 M585.26 129.56 C585.08 158.90,584.76 188.97,585.81 213.50 M585.34 214.09 C532.42 214.79,479.90 212.93,361.66 214.61 M585.30 213.33 C511.07 214.77,438.26 214.11,363.83 213.91 M363.09 214.74 C362.14 192.64,364.81 170.64,363.80 128.82 M363.64 213.14 C363.76 181.19,362.61 147.73,363.34 130.44" stroke="#8250df" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g transform="translate(-40.00,10.00)">
-<text x="474.00" y="168.00" font-family="Virgil, Segoe UI Emoji, cursive" font-size="18" fill="#1f2328" text-anchor="middle"><tspan x="474.00" dy="0">OpenClaw + Cortex</tspan><tspan x="474.00" dy="22.5">19 agents · Feb–Apr</tspan></text>
+<text x="474.00" y="168.00" font-family="Virgil, Segoe UI Emoji, cursive" font-size="18" fill="#1f2328" text-anchor="middle"><tspan x="474.00" dy="0">OpenClaw + Cortex</tspan><tspan x="474.00" dy="22.5">2 leads + subagents</tspan></text>
 </g>
 <g transform="translate(-40.00,10.00)">
-<path d="M617.47 131.09 L897.06 128.48 L900.23 212.10 L617.82 212.48" stroke="none" fill="#ebe1cc"/>
-<path d="M616.44 128.55 C674.48 130.00,733.10 129.91,899.99 128.89 M616.53 130.74 C728.13 128.21,839.61 128.56,899.72 130.60 M898.03 129.86 C899.13 151.99,899.91 172.87,900.62 213.70 M899.60 129.18 C898.86 151.68,897.20 173.47,899.21 213.37 M900.43 212.57 C821.60 212.86,740.56 211.81,618.42 215.07 M898.95 213.39 C825.80 212.54,752.97 212.26,616.43 213.29 M616.91 214.86 C619.17 191.27,617.34 166.53,618.37 131.05 M617.74 213.09 C617.01 182.10,616.03 150.96,617.68 130.11" stroke="#9a6700" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M632.47 131.09 L882.06 128.48 L885.23 212.10 L632.82 212.48" stroke="none" fill="#ebe1cc"/>
+<path d="M631.41 128.46 C683.32 130.06,735.85 129.96,885.06 128.82 M631.50 130.79 C731.21 128.32,830.80 128.70,884.76 130.64 M883.03 129.86 C884.13 151.99,884.91 172.87,885.62 213.70 M884.60 129.18 C883.86 151.68,882.20 173.47,884.21 213.37 M885.52 212.48 C815.07 212.92,742.25 211.80,633.52 215.14 M883.94 213.35 C818.50 212.62,753.40 212.32,631.39 213.24 M631.91 214.86 C634.17 191.27,632.34 166.53,633.37 131.05 M632.74 213.09 C632.01 182.10,631.03 150.96,632.68 130.11" stroke="#9a6700" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g transform="translate(-40.00,10.00)">
-<text x="758.00" y="168.00" font-family="Virgil, Segoe UI Emoji, cursive" font-size="18" fill="#1f2328" text-anchor="middle"><tspan x="758.00" dy="0">BareClaude on Claude Code</tspan><tspan x="758.00" dy="22.5">19 agents · Apr–Jun</tspan></text>
+<text x="758.00" y="168.00" font-family="Virgil, Segoe UI Emoji, cursive" font-size="18" fill="#1f2328" text-anchor="middle"><tspan x="758.00" dy="0">Fleet grows</tspan><tspan x="758.00" dy="22.5">14 → 17 → 19 · Feb–Jun</tspan></text>
 </g>
 <g transform="translate(-40.00,10.00)">
 <path d="M931.66 130.89 L1151.33 131.19 L1152.34 214.65 L930.74 215.39" stroke="none" fill="#ebe1cc"/>
@@ -66,12 +66,12 @@
 <path d="M363.76 173.08 C359.42 170.49,356.31 170.06,349.14 165.03 M362.78 172.36 C359.46 169.40,354.56 166.80,349.74 164.09" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g transform="translate(-40.00,10.00)">
-<path d="M584.29 170.54 C589.96 172.03,596.64 170.34,616.08 170.97 M584.49 171.72 C595.06 171.84,603.54 172.58,616.56 172.72" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M604.77 178.70 C605.54 178.13,608.27 177.31,616.79 170.65 M604.48 179.64 C607.53 177.05,610.44 176.73,616.64 172.00" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M617.76 171.20 C613.18 170.56,610.55 169.74,603.80 163.15 M617.47 172.14 C614.82 169.71,612.03 169.39,603.65 164.50" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M584.29 170.54 C593.04 172.11,602.81 170.42,631.08 170.97 M584.49 171.72 C599.32 171.93,612.06 172.66,631.56 172.72" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.77 178.70 C620.54 178.13,623.27 177.31,631.79 170.65 M619.48 179.64 C622.53 177.05,625.44 176.73,631.64 172.00" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M632.76 171.20 C628.18 170.56,625.55 169.74,618.80 163.15 M632.47 172.14 C629.82 169.71,627.03 169.39,618.65 164.50" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g transform="translate(-40.00,10.00)">
-<path d="M898.29 172.04 C907.69 172.05,911.22 173.84,931.97 172.46 M899.41 171.43 C910.76 171.23,923.84 171.98,931.43 171.26" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M883.29 172.04 C895.78 172.00,902.38 173.80,931.97 172.46 M884.41 171.43 C901.51 171.30,920.34 172.06,931.43 171.26" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M919.77 179.82 C923.15 178.23,923.36 177.03,932.46 171.77 M918.67 179.41 C922.37 177.35,927.36 174.80,931.55 172.40" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M932.76 172.32 C930.79 170.88,925.64 169.68,919.47 164.27 M931.66 171.91 C927.09 170.02,923.81 167.47,918.56 164.90" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
@@ -91,6 +91,6 @@
 <path d="M584.77 342.68 C587.12 344.65,588.76 345.41,596.45 349.63 M584.23 342.75 C586.39 343.96,589.41 345.47,596.26 349.62" stroke="#0969da" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g transform="translate(-40.00,10.00)">
-<text x="80.00" y="324.75" font-family="Virgil, Segoe UI Emoji, cursive" font-size="15" fill="#59636e" text-anchor="start"><tspan x="80.00" dy="0">Each step simplified</tspan><tspan x="80.00" dy="18.75">the system as the</tspan><tspan x="80.00" dy="18.75">platform caught up.</tspan><tspan x="80.00" dy="18.75"></tspan><tspan x="80.00" dy="18.75">1,763 PRs merged</tspan><tspan x="80.00" dy="18.75">in the fleet repo.</tspan></text>
+<text x="80.00" y="324.88" font-family="Virgil, Segoe UI Emoji, cursive" font-size="15" fill="#59636e" text-anchor="start"><tspan x="80.00" dy="0">After the peak, each</tspan><tspan x="80.00" dy="18.75">step simplified the</tspan><tspan x="80.00" dy="18.75">system as the</tspan><tspan x="80.00" dy="18.75">platform caught up.</tspan><tspan x="80.00" dy="18.75"></tspan><tspan x="80.00" dy="18.75">1,763 PRs merged</tspan><tspan x="80.00" dy="18.75">in the fleet repo.</tspan></text>
 </g>
 </svg>
