@@ -1,56 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BareClaude | Damilola Elegbede</title><meta name="description" content="A personal agentic operating system: scheduled, budget-capped, audited agents that run unattended under production-team controls."><meta property="og:type" content="website"><meta property="og:title" content="BareClaude | Damilola Elegbede"><meta property="og:description" content="A personal agentic operating system: scheduled, budget-capped, audited agents that run unattended under production-team controls."><meta property="og:url" content="https://damilola-elegbede-org.github.io/bareclaude.html"><meta property="og:image" content="https://damilola-elegbede-org.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="assets/site.css"></head><body><header class="topbar wrap"><a class="home" href="./">Damilola Elegbede</a><nav><a href="https://github.com/damilola-elegbede">GitHub</a><a href="https://damilola.tech">damilola.tech</a><a href="https://www.linkedin.com/in/damilola-elegbede/">LinkedIn</a></nav></header><main class="wrap"><div class="page"><aside class="toc"><a class="back" href="./">All work</a><ol><li><a href="#problem">Problem</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#key-design-decisions">Key design decisions</a></li><li><a href="#stack">Stack</a></li><li><a href="#outcomes">Outcomes</a></li></ol></aside><article><h1>BareClaude</h1><p class="lede">A personal agentic operating system: a scheduled, budget-capped, audited AI chief of staff that runs personal ops for one person, built and changed under the same controls I would expect on a production team.</p>
-
-<h2 id="problem">Problem</h2>
-<p>I wanted an AI assistant that does recurring operational work without me prompting it, and I did not want to trust it blindly. Chat-only assistants forget context, have no schedule, and leave no audit trail. Agent frameworks that give a model broad credentials fail in the worst way: one bad run can message people, spend money, or merge code. The real problem was operating an unattended agent safely: bounded cost, bounded authority, visible failures, and changes that cannot silently break the thing running in production.</p>
-<h2 id="architecture">Architecture</h2>
-<p>BareClaude is a monorepo with three parts: an agent workspace (identity, rules, skills, schedules), shared infrastructure (queue, workers, health, release, lint), and a dashboard that shows fleet state.</p>
-<p><strong>Data flow.</strong> Triggers (schedules, chat messages, signed webhooks) never run the agent directly. Each one writes a work item to a per-agent queue. A long-running worker pool picks items up, checks the daily cost budget, prepends recent context, and starts a headless model session. The session reaches external systems only through identity wrappers. Results, logs and telemetry go to local state, and a health runner ingests them into the dashboard database.</p>
-<p><strong>Trust boundaries.</strong></p>
-<ol>
-<li>Inbound: webhooks are signature-verified at a separate receiver process before anything is enqueued; chat is allowlisted.</li>
-<li>Agent to outside world: every call goes through a per-agent identity wrapper. The agent never uses my personal logins. Credentials are encrypted at rest and scoped per agent.</li>
-<li>Agent to code: the agent files requests; a human owns engineering implementation, review and merge.</li>
-<li>Production: the live checkout is production, so changes happen in isolated worktrees and pass lint and CI first.</li>
-</ol>
-<pre><code class="language-mermaid">flowchart LR
-  T[Schedules] --&gt; Q[Per-agent queue]
-  C[Chat inbound, allowlisted] --&gt; Q
-  W[Signed webhooks] --&gt; R[Webhook receiver] --&gt; Q
-  Q --&gt; P[Worker pool]
-  P --&gt; B{Budget check}
-  B --&gt;|ok| S[Headless agent session]
-  B --&gt;|over| X[Deferred and alerted]
-  S --&gt; I[Identity wrappers]
-  I --&gt; E[External services]
-  S --&gt; L[Logs and telemetry]
-  L --&gt; H[Health runner]
-  H --&gt; D[Dashboard]
-  H --&gt; A[Alerts]
-</code></pre>
-<h2 id="key-design-decisions">Key design decisions</h2>
-<ol>
-<li><strong>Queue between every trigger and the agent.</strong> Triggers enqueue; workers run. Tradeoff: an added hop and more moving parts than calling the model from a cron job, in exchange for one place to enforce budgets, concurrency caps, context injection, retries and drain-on-shutdown. Every entry path gets the same controls.</li>
-<li><strong>Identity wrappers instead of bare CLIs or broad tool servers.</strong> Agents call external services through thin per-agent scripts, not raw CLIs or general-purpose tool servers. Tradeoff: I maintain a wrapper per service and lose some convenience, but authority is narrow, auditable, and never borrows my own credentials.</li>
-<li><strong>Human owns engineering, agent files requests.</strong> After running a fleet of specialist agents that wrote and merged code, I retired it. The agent now files deduplicated requests and a human implements, reviews and merges. Tradeoff: lower throughput on engineering tasks, higher trust and a clearer accountability line. The retirement was a recorded decision, not a quiet deletion.</li>
-<li><strong>Lint rules as the memory of past incidents.</strong> Each recurring failure became a check rather than a note: 56 forbid-style lint rules run before merge. Tradeoff: more friction on every change, but lessons survive staff turnover, including the agent&#39;s own session turnover.</li>
-<li><strong>No staging; production discipline instead.</strong> A single-person system does not justify a duplicate environment, so the live checkout is production, work happens in isolated worktrees, changes must pass a surface-impact review for shared files, and releases are built as immutable copies. Tradeoff: less safety than a real staging tier, mitigated by checks, recovery playbooks and tested backups.</li>
-</ol>
-<h2 id="stack">Stack</h2>
-<ul>
-<li>Bun and TypeScript for long-running workers, health runner and chat listener</li>
-<li>Node 22, Next.js 16, React 19, Tailwind v4 for the dashboard</li>
-<li>SQLite for dashboard and telemetry storage</li>
-<li>Bash and Python for wrappers, scripts and lint</li>
-<li>Native OS scheduler for cron-style jobs</li>
-<li>GitHub Actions for secret scanning, dashboard lint and test, webhook signature tests, infra tests</li>
-<li>Claude Code headless sessions as the agent runtime; Codex used for independent review</li>
-</ul>
-<h2 id="outcomes">Outcomes</h2>
-<ul>
-<li>1,000+ merged pull requests in about 10 weeks (late July to early October 2026); the repo&#39;s PR numbering passes 1,660 since it was created in early June.</li>
-<li>120 PRs merged in the last 9 days sampled, with a median of about 2.6 hours from open to merge across the most recent 1,000.</li>
-<li>35 written architecture and operations decision records, 24 operational playbooks, 56 automated lint rules.</li>
-<li>About 800 test scripts in the repository, plus separate test suites for the workers, health runner and dashboard.</li>
-<li>A failure taxonomy for agent runs (process failure, model-reported error, missing artifact, truncated result, timeout), so failures are classified rather than just logged.</li>
-</ul>
-</article></div><template id="tb"><div class="titleblock"><div class="t">BareClaude: architecture</div><div><span>Sheet</span>1 of 4</div><div><span>Drawn by</span>D. Elegbede</div><div><span>Revision</span>2026-10</div><div><span>Status</span>In daily use</div></div></template></main><footer class="wrap">Source for these projects is private. I walk through the code on request; reach me on <a href="https://www.linkedin.com/in/damilola-elegbede/">LinkedIn</a>.</footer><script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script><script src="assets/page.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<script>location.replace('/github/ds-claude.html' + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=/github/ds-claude.html">
+<link rel="canonical" href="https://damilola.tech/github/ds-claude.html">
+</head><body><p>This page moved to <a href="/github/ds-claude.html">/github/ds-claude.html</a>.</p></body></html>

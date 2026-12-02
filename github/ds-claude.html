@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>D&#x27;s Claude | Damilola Elegbede</title>
+<meta name="description" content="A personal AI operations system simplified from a 19-agent fleet to plain Claude on 11 scheduled tasks.">
+<link rel="canonical" href="https://damilola.tech/github/ds-claude.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="D&#x27;s Claude | Damilola Elegbede">
+<meta property="og:description" content="A personal AI operations system simplified from a 19-agent fleet to plain Claude on 11 scheduled tasks.">
+<meta property="og:url" content="https://damilola.tech/github/ds-claude.html">
+<meta property="og:image" content="https://damilola.tech/github/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/github/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/github/assets/casebook.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="/github/">Damilola Elegbede</a><nav class="nav" aria-label="Site"><a href="/github/" aria-current="true">Case studies</a><a href="/github/how-i-lead.html">How I lead</a><a href="https://damilola.tech">damilola.tech</a><a href="https://www.linkedin.com/in/damilola-elegbede/">LinkedIn</a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><p class="eyebrow">Case 01 · Personal AI operations</p><h1>D's Claude: built, then simplified</h1><p class="dek">A personal AI operations system that started as one agent, grew to a 19-agent fleet, and was then simplified, step by step, into plain Claude running 11 scheduled tasks. It still runs every day.</p><ul class="stats"><li><b>1,763</b><span>merged PRs in the fleet repo, Jun–Nov 2026</span></li><li><b>19 → 0</b><span>named agents, simplified away</span></li><li><b>11</b><span>scheduled tasks running today</span></li><li><b>384</b><span>merged PRs in claude-config since Jul 2025</span></li></ul></div></section><section class="article"><div class="wrap">
+<h2 id="problem">Problem</h2>
+<p>My routine operating work (inbox, calendar, daily and weekly briefs, research, follow-ups) kept waiting on me. I wanted a system that does that work unattended, records what it did where I already track work, and never acts outside what I have allowed.</p>
+<p class="callout"><strong>Scope:</strong> this is a personal system. It is not deployed at any employer or client.</p>
+
+<h2 id="arc">The arc</h2>
+<figure><a href="/github/assets/diagrams/evolution.light.svg" title="Open full size"><picture><source media="(prefers-color-scheme: dark)" srcset="/github/assets/diagrams/evolution.dark.svg"><img src="/github/assets/diagrams/evolution.light.svg" alt="Seven phases from one agent to a 19-agent fleet and back down to plain Claude on 11 scheduled tasks." loading="lazy"></picture></a><figcaption>After the peak, every step simplified the system as the platform caught up.</figcaption></figure>
+<div class="tw"><table>
+<thead><tr><th>Phase</th><th>When</th><th>Agents</th><th>What changed</th></tr></thead>
+<tbody>
+<tr><td>claude-assistant</td><td class="num">Feb 2026</td><td class="num">1</td><td>One chief-of-staff agent delegating across several model CLIs.</td></tr>
+<tr><td>OpenClaw, run by my Cortex CLI</td><td class="num">Feb 2026</td><td class="num">2 leads</td><td>Two lead agents, each running its own subagents, with a dashboard and a watchdog.</td></tr>
+<tr><td>Specialist fleet, later rebuilt as BareClaude on Claude Code</td><td class="num">Feb–Jun</td><td class="num">14 → 17 → 19</td><td>Specialists split out one by one. The fleet was rebuilt as headless Claude Code sessions: a queue, a worker pool, per-agent identities and a registry.</td></tr>
+<tr><td>Consolidated</td><td class="num">Jun 16</td><td class="num">3</td><td>Sixteen specialists folded into the remaining agents in one change.</td></tr>
+<tr><td>Two agents</td><td class="num">Sep 20</td><td class="num">2</td><td>The personal-assistant agent retired; operations and engineering remained.</td></tr>
+<tr><td>One agent</td><td class="num">Oct 1</td><td class="num">1</td><td>Engineering ownership moved back to me; one operations agent remained.</td></tr>
+<tr><td>D's Claude</td><td class="num">Nov 27 → today</td><td class="num">0 named</td><td>The custom runtime retired. Plain Claude runs 11 scheduled tasks whose prompts live in git.</td></tr>
+</tbody></table></div>
+
+<h2 id="architecture">How it works today</h2>
+<figure><a href="/github/assets/diagrams/dsclaude.light.svg" title="Open full size"><picture><source media="(prefers-color-scheme: dark)" srcset="/github/assets/diagrams/dsclaude.dark.svg"><img src="/github/assets/diagrams/dsclaude.light.svg" alt="claude-config feeds 11 scheduled tasks and the gates; Claude runs unattended and writes to an outbox and to Linear, Notion and the vault; a sender job delivers the outbox." loading="lazy"></picture></a><figcaption>One scheduled run, end to end.</figcaption></figure>
+<ul>
+<li><strong>Prompts are code.</strong> Each task's prompt lives in the claude-config repo and is copied into place by a sync step. Job definitions are generated from one schedule file, and CI fails if they drift.</li>
+<li><strong>Tasks never send mail.</strong> A task writes an HTML draft to an outbox. A separate sender job runs every 5 minutes, claims a draft by renaming it, waits until the file has been idle for 60 seconds, and recovers claims a crashed run left behind.</li>
+<li><strong>Least privilege per folder.</strong> Each task runs with a tool allowlist for its folder, and anything outside it is refused rather than attempted. A test fails if any retired name or path reappears.</li>
+<li><strong>Secrets stay in the OS keychain</strong>, and a dead-man's-switch ping alerts if the schedule stops firing.</li>
+</ul>
+
+<h2 id="key-design-decisions">Key design decisions</h2>
+<ol>
+<li><strong>Cut 19 agents to 3 in one change (June 16).</strong> Specialists became skills inside fewer agents: fewer hand-offs, and fewer identities to hold accountable. Trade-off: each remaining agent carries a larger prompt and more context. The smaller fleet kept shipping: 1,135 PRs merged between June 16 and September 20.</li>
+<li><strong>Monitoring may not cost more than the work it watches.</strong> An August cost review found the health probes had grown into a real share of spend. The rule became a ceiling on monitoring, not more monitoring.</li>
+<li><strong>Remove a guardrail that hurts more than it protects.</strong> A spend gate skipped 71 runs in 14 days, 69 of them because its meter was unreadable, and once paused the whole fleet for 10 hours at 14% of the weekly budget. I removed it on October 24 rather than keep tuning it.</li>
+<li><strong>Retire the custom runtime when the platform catches up (November 27).</strong> The queue, worker pool and scheduler I built were replaced by Claude Desktop scheduled tasks. The tasks ran in a pilot before the cutover, and the rename removed every legacy name in one change.</li>
+</ol>
+
+<h2 id="outcomes">Outcomes</h2>
+<ul>
+<li>1,763 pull requests merged in the fleet repo between June 16 and November 26, 2026.</li>
+<li>384 pull requests merged in claude-config since July 2025, 56 of them in the five days after the cutover.</li>
+<li>11 scheduled tasks running unattended today; the tasks themselves never send mail.</li>
+<li>The fleet repo is archived with its history intact; its decision records (42) and playbooks (28) document why each step happened.</li>
+<li><strong>Not measured:</strong> I have no clean before-and-after number for hours saved. I am not claiming one.</li>
+</ul>
+<h2 id="how-i-lead">What this shows about how I lead</h2><ul><li><strong>Simplification is the senior move.</strong> I built the 19-agent version, ran it, measured it, and then removed what the platform could now do for me.</li><li><strong>Guardrails earn their place.</strong> When a gate cost more than it protected, it came out, with the numbers written down.</li><li><strong>Ownership stays explicit.</strong> When an agent's lane blurred, engineering ownership came back to a human, me, by a recorded decision.</li></ul>
+</div></section><div class="wrap next"><span></span><a href="/github/boulderfest.html">Next: A Lo Cubano Boulder Fest →</a></div>
+</main>
+<footer class="wrap foot"><p>Most of this source is private. I walk through the code on request; reach me on <a href="https://www.linkedin.com/in/damilola-elegbede/">LinkedIn</a>. Numbers counted on 2026-12-02 unless a line says otherwise.</p></footer>
+</body>
+</html>
