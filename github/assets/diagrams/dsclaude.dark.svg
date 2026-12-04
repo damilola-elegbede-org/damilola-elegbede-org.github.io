@@ -23,7 +23,7 @@
 <path d="M79.37 299.23 C125.54 299.03,170.45 299.80,299.58 299.62 M79.61 299.62 C168.44 297.97,255.72 298.33,299.30 299.74 M300.00 300.84 C300.46 328.77,297.88 359.28,298.68 384.05 M300.26 299.56 C300.08 328.90,299.76 358.97,300.81 383.50 M300.34 384.09 C247.90 384.80,195.87 382.93,78.65 384.61 M300.30 383.33 C226.74 384.78,154.59 384.11,80.83 383.91 M80.09 384.74 C79.14 362.64,81.81 340.64,80.80 298.82 M80.64 383.14 C80.76 351.19,79.61 317.73,80.34 300.44" stroke="#61afef" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g transform="translate(-40.00,10.00)">
-<text x="190.00" y="338.00" font-family="Virgil, Segoe UI Emoji, cursive" font-size="18" fill="#d7dae0" text-anchor="middle"><tspan x="190.00" dy="0">11 scheduled tasks</tspan><tspan x="190.00" dy="22.5">(Claude Desktop)</tspan></text>
+<text x="190.00" y="338.00" font-family="Virgil, Segoe UI Emoji, cursive" font-size="18" fill="#d7dae0" text-anchor="middle"><tspan x="190.00" dy="0">12 scheduled tasks</tspan><tspan x="190.00" dy="22.5">(Claude Desktop)</tspan></text>
 </g>
 <g transform="translate(-40.00,10.00)">
 <path d="M642.47 301.09 L872.06 298.48 L875.23 382.10 L642.82 382.48" stroke="none" fill="#493840"/>
